@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KisanKart - a simple fertilizer and farming essentials ordering demo for farmers.">
+<title>KisanKart | Smart Farming, Simple Ordering</title>
+<style>
+:root{--green:#176b3a;--green2:#21834b;--lime:#e8f5df;--ink:#18251d;--muted:#66736a;--cream:#f8faf5;--line:#e5ebe4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:800;color:var(--green);text-decoration:none}.logo span{color:#9abf36}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#344239;text-decoration:none;font-size:14px;font-weight:600}
+.cart-btn,.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer}
+.cart-btn:hover,.primary:hover{background:#10552d}
+.hero{background:linear-gradient(115deg,#f1f8e9,#e2f1dc);padding:72px 22px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.07;margin:14px 0 18px;letter-spacing:-1.5px}
+.hero p{font-size:17px;line-height:1.7;color:#536257;max-width:580px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.secondary{border:1px solid #b8cbb8;background:white;color:var(--green);border-radius:10px;padding:12px 17px;font-weight:700;text-decoration:none}
+.hero-card{background:white;border:1px solid #e2ebdf;border-radius:22px;padding:26px;box-shadow:0 16px 40px #244b2414}
+.crop-art{height:220px;border-radius:16px;background:linear-gradient(150deg,#d7edc7,#f5f7df);display:flex;align-items:center;justify-content:center;font-size:100px}
+.hero-card h3{margin:18px 0 6px}.hero-card p{font-size:14px;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:66px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+h2{font-size:32px;margin:8px 0}.muted{color:var(--muted);line-height:1.6}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{border:1px solid var(--line);border-radius:16px;padding:18px;background:white}
+.product-icon{height:125px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:55px}
+.product h3{margin:16px 0 7px}.product p{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.price{font-size:19px;font-weight:800;color:var(--green)}
+.add{background:var(--lime);color:var(--green);border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}
+.features{background:var(--cream)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}.feature b{display:block;margin:12px 0 7px}.feature span{font-size:28px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about-panel{background:#edf6e9;border-radius:18px;padding:30px;font-size:54px;text-align:center}
+.contact{background:#173e29;color:white}.contact .muted{color:#d0dfd4}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+form{background:white;color:var(--ink);padding:24px;border-radius:16px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+footer{padding:25px 22px;text-align:center;color:var(--muted);font-size:13px}
+.cart-panel{position:fixed;right:18px;top:75px;width:min(360px,calc(100vw - 36px));background:white;box-shadow:0 12px 40px #0002;border:1px solid var(--line);border-radius:15px;padding:18px;z-index:20;display:none}
+.cart-panel.open{display:block}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;padding:15px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d3325;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:30}
+@media(max-width:760px){nav{gap:12px}nav a{display:none}.hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:48px 0}.products,.feature-grid{grid-template-columns:1fr}.section-head{display:block}.wrap{padding:48px 20px}.crop-art{height:160px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#">Kisan<span>Kart</span> 🌱</a>
+<nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div></header>
+<section class="hero" id="home"><div class="hero-inner">
+<div><div class="eyebrow">A simple way to shop for your farm</div>
+<h1>Good crops start with the right care.</h1>
+<p>Explore fertilizers and farming essentials in one place. KisanKart is a student business-project demo designed to make product discovery and ordering easier for farmers.</p>
+<div class="hero-actions"><a class="primary" href="#products" style="text-decoration:none">Explore Products</a><a class="secondary" href="#contact">Request a call</a></div>
+</div>
+<div class="hero-card"><div class="crop-art">🌾</div><h3>Support for every growing season</h3><p>Browse products, add them to your cart and prepare an order request.</p></div>
+</div></section>
+<section class="wrap" id="products">
+<div class="section-head"><div><div class="eyebrow">Our catalogue</div><h2>Popular farm essentials</h2><div class="muted">Sample products and prices for the website demonstration.</div></div></div>
+<div class="products" id="productGrid"></div>
+</section>
+<section class="features"><div class="wrap"><div class="eyebrow">Why KisanKart</div><h2>Shopping made simpler</h2>
+<div class="feature-grid">
+<div class="feature"><span>📦</span><b>Easy product browsing</b><div class="muted">View a simple catalogue of common farming inputs.</div></div>
+<div class="feature"><span>🧾</span><b>Clear order summary</b><div class="muted">Add products to your cart and review the estimated total.</div></div>
+<div class="feature"><span>🤝</span><b>Farmer-focused idea</b><div class="muted">A concept aimed at making product information easier to access.</div></div>
+</div></div></section>
+<section class="wrap" id="about"><div class="about-grid">
+<div><div class="eyebrow">About us</div><h2>Helping farmers shop with confidence.</h2><p class="muted">KisanKart is a business concept created to connect farmers with useful agricultural products through a simple online experience. The goal is to make browsing convenient and help customers prepare an order request from their phone.</p><p class="muted"><b>Note:</b> This is a demonstration website for an academic project. Product availability, prices and fulfilment are illustrative only.</p></div>
+<div class="about-panel">🌱 🚜 🌻</div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="contact-grid">
+<div><div class="eyebrow" style="color:#b9df8c">Get in touch</div><h2>Have a question or want to place an order?</h2><p class="muted">Fill in the form and the website will prepare your order request summary. This demo does not send data to a server.</p></div>
+<form id="orderForm"><h3>Order / enquiry form</h3>
+<label for="customer">Your name</label><input id="customer" required placeholder="Enter your name">
+<label for="phone">Mobile number</label><input id="phone" required inputmode="tel" placeholder="Enter mobile number">
+<label for="village">Village / town</label><input id="village" placeholder="Enter your village or town">
+<label for="message">Message (optional)</label><textarea id="message" placeholder="Tell us what you need"></textarea>
+<button class="primary" type="submit" style="width:100%;margin-top:16px">Prepare order request</button>
+<p class="small">Demo only: request details are shown on screen and are not transmitted or stored.</p>
+</form>
+</div></div></section>
+<footer>© 2026 KisanKart · Academic business project demo</footer>
+<div class="cart-panel" id="cartPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>Your cart</b><button onclick="toggleCart()" style="border:0;background:none;font-size:20px;cursor:pointer">×</button></div><div id="cartItems"></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><div class="small">Prices are illustrative and may not reflect actual market rates.</div><button class="primary" style="width:100%;margin-top:12px" onclick="goToContact()">Continue to enquiry</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+ {id:1,name:"NPK Fertilizer",desc:"A sample balanced nutrient fertilizer listing.",price:650,icon:"🪴"},
+ {id:2,name:"Urea Fertilizer",desc:"A sample nitrogen fertilizer listing.",price:300,icon:"🌱"},
+ {id:3,name:"DAP Fertilizer",desc:"A sample phosphorus-rich fertilizer listing.",price:1350,icon:"🌾"},
+ {id:4,name:"Potash",desc:"A sample potassium fertilizer listing.",price:850,icon:"🍃"},
+ {id:5,name:"Organic Compost",desc:"A sample organic soil-improver listing.",price:250,icon:"🌿"},
+ {id:6,name:"Micronutrient Mix",desc:"A sample micronutrient product listing.",price:420,icon:"🧑‍🌾"}
+];
+let cart=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><div class="product-icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">+ Add</button></div></article>`).join("")}
+function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...products.find(p=>p.id===id),qty:1});updateCart();showToast("Added to cart")}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><span>${x.name} × ${x.qty}</span><b>${money(x.price*x.qty)}</b></div>`).join(""):'<p class="muted">Your cart is empty.</p>';document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function toggleCart(){document.getElementById("cartPanel").classList.toggle("open")}
+function goToContact(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("contact").scrollIntoView({behavior:"smooth"})}
+function showToast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",1800)}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();let name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),village=document.getElementById("village").value.trim(),message=document.getElementById("message").value.trim();let items=cart.length?cart.map(x=>`${x.name} x ${x.qty} (${money(x.price*x.qty)})`).join("\n"):"No products selected";alert(`Thank you, ${name}!\n\nDemo order request:\nMobile: ${phone}\nVillage/Town: ${village||"Not provided"}\nProducts:\n${items}\nEstimated total: ${money(cart.reduce((s,x)=>s+x.price*x.qty,0))}\nMessage: ${message||"None"}\n\nThis is a demo. No order was sent.`);});
+renderProducts();updateCart();
+</script>
+</body></html>
